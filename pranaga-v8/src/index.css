@@ -1,0 +1,394 @@
+/* ===== PraNaga Global Styles ===== */
+/* © 2025 PraNaga Technologies Pvt. Ltd. All Rights Reserved. */
+
+:root {
+  --blue-900: #0a1628;
+  --blue-800: #0d2140;
+  --blue-700: #0e3460;
+  --blue-600: #1048a0;
+  --blue-500: #1a56db;
+  --blue-400: #2970f5;
+  --blue-300: #60a5fa;
+  --blue-200: #bfdbfe;
+  --blue-100: #dbeafe;
+  --blue-50:  #eff6ff;
+
+  --white: #ffffff;
+  --gray-50:  #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+
+  --bg-primary: var(--white);
+  --bg-secondary: var(--gray-50);
+  --bg-card: var(--white);
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-500);
+  --border-color: var(--gray-200);
+
+  --accent-cyan:   #06b6d4;
+  --accent-green:  #10b981;
+  --accent-orange: #f59e0b;
+  --accent-red:    #ef4444;
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.14);
+  --shadow-xl:   0 20px 60px rgba(0,0,0,0.18);
+  --shadow-blue: 0 8px 32px rgba(26,86,219,0.25);
+
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   18px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  --font-display: 'Poppins', sans-serif;
+  --font-body:    'Poppins', sans-serif;
+
+  --navbar-h: 70px;
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Dark Mode Variables Override */
+html.dark-mode {
+  color-scheme: dark;
+  --white: #0a0f1f;
+  --gray-50:  #151d35;
+  --gray-100: #1f2845;
+  --gray-200: #272f47;
+  --gray-300: #2f3850;
+  --gray-400: #3d4a63;
+  --gray-500: #8a9bb3;
+  --gray-600: #b0bfd0;
+  --gray-700: #d5deeb;
+  --gray-800: #e8eef8;
+  --gray-900: #ffffff;
+
+  --bg-primary: #0a0f1f;
+  --bg-secondary: #0f172a;
+  --bg-card: #151d35;
+  --text-primary: #ffffff;
+  --text-secondary: #8a9bb3;
+  --border-color: #1f2845;
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.5);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.6);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.7);
+  --shadow-xl:   0 20px 60px rgba(0,0,0,0.8);
+  --shadow-blue: 0 8px 32px rgba(26,86,219,0.5);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background: var(--bg-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  background: var(--bg-primary);
+  min-height: 100vh;
+}
+
+img { max-width: 100%; display: block; }
+a   { text-decoration: none; color: inherit; transition: var(--transition); }
+button { cursor: pointer; border: none; background: none; font-family: var(--font-body); transition: var(--transition); }
+ul { list-style: none; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--blue-400); border-radius: 3px; }
+
+/* ===== CONTAINER ===== */
+.container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(12px, 3vw, 60px);
+  box-sizing: border-box;
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue-500);
+  color: white;
+  padding: 12px 28px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-blue);
+}
+.btn-primary:hover {
+  background: var(--blue-400);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(26,86,219,0.35);
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--blue-500);
+  border: 1.5px solid var(--blue-300);
+  padding: 11px 26px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.btn-outline:hover {
+  background: var(--blue-50);
+  border-color: var(--blue-500);
+  transform: translateY(-2px);
+}
+html.dark-mode .btn-outline {
+  color: var(--blue-300);
+  border-color: var(--blue-700);
+}
+html.dark-mode .btn-outline:hover {
+  background: rgba(26,86,219,0.1);
+}
+
+/* ===== SECTION TAGS ===== */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  color: var(--blue-600);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: 12px;
+}
+html.dark-mode .section-tag {
+  background: var(--blue-900);
+  border-color: var(--blue-700);
+  color: var(--blue-300);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.section-title span { color: var(--blue-500); }
+
+.section-sub {
+  font-size: clamp(0.88rem, 1.3vw, 1rem);
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.23,1,0.32,1), transform 0.65s cubic-bezier(0.23,1,0.32,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Global Dark Mode Overrides for hardcoded elements */
+html.dark-mode .feat-section,
+html.dark-mode .features-section,
+html.dark-mode section {
+  background-color: var(--bg-primary) !important;
+}
+
+html.dark-mode .feat-card,
+html.dark-mode .card,
+html.dark-mode .pricing-card,
+html.dark-mode .testimonial-card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.dark-mode .feat-title,
+html.dark-mode .card-title,
+html.dark-mode .pricing-title,
+html.dark-mode .testimonial-name {
+  color: var(--text-primary) !important;
+}
+
+html.dark-mode .feat-desc,
+html.dark-mode .card-desc,
+html.dark-mode .testimonial-text {
+  color: var(--text-secondary) !important;
+}
+
+/* Force dark mode for inputs */
+html.dark-mode input,
+html.dark-mode textarea,
+html.dark-mode select {
+  background: var(--gray-100) !important;
+  color: white !important;
+  border-color: var(--gray-300) !important;
+}
+
+/* Hardcoded white background overrides */
+html.dark-mode [style*="background: white"],
+html.dark-mode [style*="background:white"],
+html.dark-mode [style*="background: #fff"],
+html.dark-mode [style*="background: #ffffff"] {
+  background-color: var(--bg-card) !important;
+}
+
+html.dark-mode [style*="color: #0f172a"],
+html.dark-mode [style*="color:#0f172a"],
+html.dark-mode [style*="color: var(--gray-900)"] {
+  color: white !important;
+}
+body.dark-mode .service-card,
+body.dark-mode .about-card,
+body.dark-mode .skill-card,
+body.dark-mode .contact-card,
+body.dark-mode .box,
+body.dark-mode .container,
+body.dark-mode .content-box {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+body.dark-mode nav,
+body.dark-mode .navbar,
+body.dark-mode header {
+  background: var(--bg-secondary) !important;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button,
+.btn {
+  border: none;
+  cursor: pointer;
+}
+
+body.dark-mode button,
+body.dark-mode .btn {
+  background: var(--accent);
+  color: white;
+}
+
+body.dark-mode button:hover,
+body.dark-mode .btn:hover {
+  background: var(--accent-hover);
+}
+
+/* =========================================
+   FORMS
+========================================= */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #0f1b3d;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+body.dark-mode footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+/* =========================================
+   REMOVE WHITE AREAS
+========================================= */
+
+body.dark-mode [style*="background: white"],
+body.dark-mode [style*="background:#fff"],
+body.dark-mode [style*="background-color:white"],
+body.dark-mode [style*="background-color:#fff"] {
+  background: var(--bg-card) !important;
+}
+
+/* =========================================
+   THEME TOGGLE BUTTON
+========================================= */
+
+.theme-toggle {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: var(--shadow);
+}
